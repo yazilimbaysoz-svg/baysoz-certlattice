@@ -1,0 +1,61 @@
+# Baysöz Labs <baysozlabs@proton.me> — package and quality-gate configuration.
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baysoz-certlattice"
+version = "1.0.0"
+description = "Offline cert-manager renewal-window, ARI and ACME solver conformance oracle with deterministic SARIF CI gates — Baysöz Labs <baysozlabs@proton.me>"
+readme = "README.md"
+requires-python = ">=3.13"
+license = { text = "MIT" }
+authors = [
+  { name = "Baysöz Labs", email = "baysozlabs@proton.me" },
+]
+keywords = [
+  "cert-manager",
+  "devops-platform",
+  "kubernetes",
+  "pki",
+  "sarif",
+  "supply-chain",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: System :: Systems Administration",
+  "Topic :: Security",
+]
+dependencies = [
+  "PyYAML>=6.0.2",
+]
+
+[project.urls]
+Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-certlattice"
+Issues = "https://github.com/yazilimbaysoz-svg/baysoz-certlattice/issues"
+Vendor = "https://github.com/yazilimbaysoz-svg"
+
+[project.scripts]
+baysoz-certlattice = "baysoz_certlattice.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/baysoz_certlattice"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 96
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "S", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "S105", "S106", "S108"]
